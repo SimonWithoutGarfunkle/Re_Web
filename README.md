@@ -67,3 +67,36 @@ Ce n'est que la première version : la suite se construit avec vos retours. 🚀
 ---
 
 *Ce site vitrine est développé avec React + Vite.*
+
+## Administration des jeux
+
+Après connexion, le profil affiche « Administrer les jeux » si le backend confirme
+l'accès. La page `/admin/games` contient les onglets MoviePoster et MovieYear :
+ajout/modification des questions, dépôt et aperçu des affiches, réponses, activation
+et ordre des questions, ainsi que les paramètres des catalogues. MoviePoster garde
+ses variantes France/International ; MovieYear permet aussi de créer un catalogue.
+Les modifications s'appliquent aux nouvelles parties.
+
+L'accès n'est pas décidé par une liste d'emails dans React : configurer
+`GAME_ADMIN_EMAILS` dans le backend Symfony et vérifier l'adresse du compte.
+Le backend refuse les appels non autorisés même en ouvrant directement l'URL.
+Déployer ce backend avant d'utiliser la nouvelle interface.
+
+Pour travailler avec l'API Symfony locale, créer `.env.local` :
+
+```dotenv
+VITE_API_ORIGIN=http://localhost
+```
+
+Puis lancer `npm run dev`. Les chemins `/api` et `/gaming` sont transmis au backend
+par le proxy Vite. Sans configuration, l'API distante existante reste utilisée.
+Redémarrer Vite après un changement de configuration ; cette variable est publique
+et ne doit jamais contenir de secret. En production, utiliser une origine HTTPS
+et autoriser l'origine du site dans la configuration CORS du backend.
+
+Les images (JPEG/PNG/WebP, 5 Mo et 4096 pixels maximum par dimension) sont envoyées
+au stockage par l'API : il faut ensuite enregistrer la question. MoviePoster garde
+quatre réponses et une seule bonne réponse ; MovieYear garde trois affiches et
+une année correcte, entre les bornes fournies par le serveur.
+
+Vérifications : `npm test`, `npm run build`.

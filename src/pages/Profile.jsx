@@ -22,6 +22,7 @@ import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
 import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircleOutline';
 import RadioButtonUncheckedIcon from '@mui/icons-material/RadioButtonUnchecked';
 import { uploadAvatar, updateUsername, updateEmail, updatePassword } from '../api/user';
+import GameAdminLink from '../components/GameAdminLink';
 
 // ── Helpers ────────────────────────────────────────────────────────────────
 
@@ -381,6 +382,7 @@ export default function Profile() {
             </Typography>
           </Box>
 
+          <GameAdminLink />
           <Divider sx={{ borderColor: 'rgba(176,38,255,0.12)', mb: 3.5 }} />
 
           {/* ── Sécurité ── */}
