@@ -49,7 +49,7 @@ export default function AdminGames() {
       ) : !access ? (
         <CircularProgress aria-label="Vérification des droits" sx={{ display: 'block', my: 3 }} />
       ) : !access.canManageGames ? (
-        <Alert severity="warning" sx={{ my: 3 }}>Cet espace est réservé aux emails autorisés et vérifiés.</Alert>
+        <Alert severity="warning" sx={{ my: 3 }}>Cet espace est réservé aux emails autorisés.</Alert>
       ) : (
         <>
           <Typography color="text.secondary" sx={{ my: 2 }}>

@@ -27,7 +27,7 @@ async function request(path, { body, ...options } = {}) {
   }
   if (!response.ok) {
     const error = new Error(response.status === 403
-      ? 'Accès réservé aux administrateurs autorisés avec une adresse email vérifiée.'
+      ? 'Accès réservé aux administrateurs autorisés avec une adresse email.'
       : data.detail || data.message || data.title || `Erreur serveur (${response.status}).`);
     error.status = response.status;
     throw error;
