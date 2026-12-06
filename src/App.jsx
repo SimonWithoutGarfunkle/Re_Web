@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import Layout from './components/Layout';
 import ScrollToTop from './components/ScrollToTop';
@@ -18,6 +19,8 @@ import ConfirmEmailChange from './pages/ConfirmEmailChange';
 import ResetPassword from './pages/ResetPassword';
 import spaceBg from '/space-bg.png';
 
+const AdminGames = lazy(() => import('./pages/AdminGames'));
+
 export default function App() {
   return (
     <BrowserRouter>
@@ -37,6 +40,7 @@ export default function App() {
           <Route path="/conditions-utilisation" element={<ConditionsUtilisation />} />
           <Route path="/politique-contenu" element={<PolitiqueContenu />} />
           <Route path="/profile" element={<Profile />} />
+          <Route path="/admin/games" element={<Suspense fallback={<p role="status">Chargement de l’administration…</p>}><AdminGames /></Suspense>} />
           <Route path="/supprimer-mon-compte" element={<DeleteAccount />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/soutenir" element={<Soutenir />} />
